@@ -1,0 +1,21 @@
+# Imagine mică pentru Python
+FROM python:3.12-slim
+
+# Setări de runtime
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1
+
+WORKDIR /app
+
+# Copiem aplicația
+COPY main.py /app/main.py
+
+# Fișierul cu scoruri va fi scris în /data (volum)
+RUN mkdir -p /data
+
+# Rulăm ca user non-root (mai safe)
+RUN useradd -m appuser
+USER appuser
+
+# Pornire aplicație
+CMD ["python", "/app/main.py"]
